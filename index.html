@@ -364,16 +364,16 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
 <footer><div class="wrap mono">© 2026 Amine BETTAIEB</div></footer>
 
 <style>
-#runner{position:fixed;right:12px;top:84px;width:96px;z-index:9;pointer-events:none;transition:top .25s linear}
+#runner{position:fixed;right:12px;top:84px;width:64px;z-index:9;pointer-events:none;transition:top .25s linear}
 #runner .fig{display:block;width:100%;height:auto;transform-origin:50% 100%;filter:drop-shadow(0 0 2px rgba(255,255,255,.45));transition:transform .2s}
 #runner.up .fig{transform:scaleX(-1)}
 #runner.run .fig{animation:rb .36s ease-in-out infinite}
 #runner.up.run .fig{animation:rbu .36s ease-in-out infinite}
-#runner .spd{position:absolute;left:-26px;top:58%;width:30px;height:34px;opacity:0;transition:opacity .2s}
-#runner.up .spd{left:auto;right:-26px;transform:scaleX(-1)}
+#runner .spd{position:absolute;left:-18px;top:58%;width:22px;height:25px;opacity:0;transition:opacity .2s}
+#runner.up .spd{left:auto;right:-18px;transform:scaleX(-1)}
 #runner.run .spd{opacity:1}
-@keyframes rb{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-6px) rotate(2.5deg)}}
-@keyframes rbu{0%,100%{transform:scaleX(-1) translateY(0) rotate(-2.5deg)}50%{transform:scaleX(-1) translateY(-6px) rotate(2.5deg)}}
+@keyframes rb{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-4px) rotate(2.5deg)}}
+@keyframes rbu{0%,100%{transform:scaleX(-1) translateY(0) rotate(-2.5deg)}50%{transform:scaleX(-1) translateY(-4px) rotate(2.5deg)}}
 @media (max-width:700px){#runner{display:none}}
 </style>
 <div id="runner" aria-hidden="true">
@@ -442,7 +442,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
   function place(){
     var h=document.documentElement.scrollHeight-innerHeight;
     var pr=h>0?Math.min(1,Math.max(0,scrollY/h)):0;
-    var lo=84,hi=Math.max(lo,innerHeight-150);
+    var lo=84,hi=Math.max(lo,innerHeight-106);
     r.style.top=(lo+pr*(hi-lo))+'px';
   }
   addEventListener('scroll',function(){
