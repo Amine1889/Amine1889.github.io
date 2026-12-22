@@ -365,7 +365,9 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
 
 <style>
 #runner{position:fixed;right:12px;top:84px;width:64px;z-index:9;pointer-events:none;transition:top .25s linear}
-#runner .fig{display:block;width:100%;height:auto;transform-origin:50% 100%;filter:drop-shadow(0 0 2px rgba(255,255,255,.45));transition:transform .2s}
+#runner{--f:1}
+#runner.up{--f:-1}
+#runner .fig{pointer-events:auto;cursor:pointer;display:block;width:100%;height:auto;transform-origin:50% 100%;filter:drop-shadow(0 0 2px rgba(255,255,255,.45));transition:transform .2s}
 #runner.up .fig{transform:scaleX(-1)}
 #runner.run .fig{animation:rb .36s ease-in-out infinite}
 #runner.up.run .fig{animation:rbu .36s ease-in-out infinite}
@@ -374,10 +376,17 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
 #runner.run .spd{opacity:1}
 @keyframes rb{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-4px) rotate(2.5deg)}}
 @keyframes rbu{0%,100%{transform:scaleX(-1) translateY(0) rotate(-2.5deg)}50%{transform:scaleX(-1) translateY(-4px) rotate(2.5deg)}}
+#runner .bub{position:absolute;right:100%;top:2px;margin-right:4px;white-space:normal;width:178px;background:#fff;color:#111;border:2px solid #0d1218;border-radius:12px;padding:5px 11px;font:700 14px/1.15 Inter,system-ui,sans-serif;opacity:0;transform:scale(.6);transform-origin:100% 50%;transition:opacity .15s,transform .15s;pointer-events:none}
+#runner .bub small{display:block;font:600 10.5px/1.2 "JetBrains Mono",monospace;color:#555;margin-top:2px}
+#runner .bub::after{content:"";position:absolute;left:100%;top:12px;border:7px solid transparent;border-left-color:#fff}
+#runner.ouch .bub{opacity:1;transform:scale(1)}
+#runner.ouch .fig{animation:shk .45s ease-in-out!important}
+@keyframes shk{0%,100%{transform:scaleX(var(--f)) translateX(0) rotate(0)}20%{transform:scaleX(var(--f)) translateX(-4px) rotate(-6deg)}40%{transform:scaleX(var(--f)) translateX(4px) rotate(6deg)}60%{transform:scaleX(var(--f)) translateX(-3px) rotate(-4deg)}80%{transform:scaleX(var(--f)) translateX(2px) rotate(3deg)}}
 @media (max-width:700px){#runner{display:none}}
 </style>
 <div id="runner" aria-hidden="true">
   <img class="fig" src="images/runner.png" alt="" width="293" height="420">
+  <div class="bub"><span class="en" id="bubEn"></span><span class="fr" id="bubFr"></span></div>
   <svg class="spd" viewBox="0 0 30 34"><g stroke="#8b98a8" stroke-width="2.2" stroke-linecap="round"><line x1="2" y1="6" x2="22" y2="6"/><line x1="6" y1="17" x2="26" y2="17"/><line x1="2" y1="28" x2="20" y2="28"/></g></svg>
 </div>
 <script>
@@ -450,6 +459,15 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
     r.classList.add('run');place();
     clearTimeout(tm);tm=setTimeout(function(){r.classList.remove('run')},160);
   },{passive:true});
+  var ot=null,rt=null,n=0;
+  var M=[["Ouch, I'm Amin.","Aïe, moi c'est Amin."],["You shouldn't be doing that.","Tu ne devrais pas faire ça."],["I can hack you, haha 😄","Je peux te pirater, haha 😄"]];
+  var be=document.getElementById('bubEn'),bf=document.getElementById('bubFr');
+  r.querySelector('.fig').addEventListener('click',function(){
+    var m=M[n%M.length];n++;be.textContent=m[0];bf.textContent=m[1];
+    r.classList.remove('ouch');void r.offsetWidth;r.classList.add('ouch');
+    clearTimeout(ot);ot=setTimeout(function(){r.classList.remove('ouch')},2400);
+    clearTimeout(rt);rt=setTimeout(function(){n=0},9000);
+  });
   addEventListener('resize',place);place();
 })();
 </script>
