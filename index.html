@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amine BETTAIEB — Cybersecurity, SOC &amp; Detection</title>
-<meta name="claude:search" content="Personal portfolio website of a cybersecurity engineering student focused on SOC and detection engineering. It shows three projects (a SOC triage platform, a multi-zone SOC lab and a DevSecOps pipeline), experience, skills and contact links, with an English and French toggle and a small interactive alert-triage demo. Dark, terminal-flavoured developer portfolio.">
+<meta name="claude:search" content="Personal portfolio website of a cybersecurity engineering student focused on SOC and detection engineering. It shows four projects with screenshots (a SOC triage platform, a multi-zone SOC lab and a DevSecOps pipeline), experience, skills and contact links, with an English and French toggle and a small interactive alert-triage demo. Dark, terminal-flavoured developer portfolio.">
 <style>
 :root{--bg:#0b0f14;--panel:#121821;--line:#1f2937;--text:#e6edf3;--muted:#8b98a8;--acc:#3ddc97;--acc2:#5eb0ff;--warn:#ffb454;--bad:#ff6b6b}
 @media (prefers-color-scheme:light){:root{--bg:#f6f8fa;--panel:#ffffff;--line:#d8dee4;--text:#1f2328;--muted:#59636e;--acc:#0a7d4f;--acc2:#0b5fc0;--warn:#a05a00;--bad:#c62828}}
@@ -134,6 +134,12 @@ h2.t{font-size:28px;margin:0 0 22px;letter-spacing:-.01em}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media (max-width:760px){.row2{grid-template-columns:1fr}}
 .note{font-size:13px;color:var(--muted)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:16px 0}
+.shots.one{display:block;max-width:300px;margin:16px 0}
+.shots figure{margin:0}
+.shots figure.wide{grid-column:1/-1}
+.shots img{width:100%;display:block;border-radius:8px;border:1px solid var(--line);background:#000}
+.shots figcaption{font-size:12.5px;color:var(--muted);margin-top:6px}
 </style>
 <section class="s" id="projects">
   <div class="wrap">
@@ -144,79 +150,94 @@ h2.t{font-size:28px;margin:0 0 22px;letter-spacing:-.01em}
       <article class="card big">
         <h3>SOC Sentinel</h3>
         <p class="meta"><span class="en">Internship project · Attijari Bank Tunisia · Jul–Aug 2026</span><span class="fr">Projet de stage · Attijari Bank Tunisie · juil.–août 2026</span></p>
-        <p style="margin:0 0 14px"><span class="stat"><b>0–100</b><span class="en">explainable severity</span><span class="fr">sévérité explicable</span></span><span class="stat"><b>95.2%</b><span class="en">FP-model accuracy</span><span class="fr">précision du modèle FP</span></span><span class="stat"><b>0.993</b><span>ROC-AUC</span></span></p>
+        <p style="margin:0 0 14px"><span class="stat"><b>0–100</b><span class="en">severity score</span><span class="fr">score de sévérité</span></span><span class="stat"><b>95.2%</b><span class="en">FP-model accuracy</span><span class="fr">précision du modèle FP</span></span><span class="stat"><b>0.993</b><span>ROC-AUC</span></span></p>
         <ul class="en">
-          <li>SOC console on a live Wazuh SIEM with an explainable 0–100 severity score for every alert.</li>
-          <li>Rule-based correlation that groups alerts into multi-stage incidents (recon → C2 → exfiltration).</li>
-          <li>Threat-intelligence enrichment (AbuseIPDB) and automated escalation to TheHive through its REST API.</li>
-          <li>Logistic-regression model estimating the false-positive probability of an alert, trained on a public lab dataset. The first results were inflated by a data leak; I found it and fixed it, and the figures above are the leak-free ones.</li>
-          <li>Validated on a virtualised lab with simulated attacks (network scan, C2 beacon, DNS-tunnel exfiltration) mapped to MITRE ATT&amp;CK.</li>
+          <li>Alert-triage console built on the Wazuh SIEM: a 0–100 severity score from six weighted factors, and correlation rules that group related alerts into incidents mapped to MITRE ATT&amp;CK. Escalation to TheHive stays a manual analyst decision.</li>
+          <li>An ML filter that estimates the probability an alert is a false positive. It is a logistic regression trained on the public Windows-APT 2025 dataset (102,011 lab alerts), and it never closes or hides an alert by itself.</li>
+          <li>My first model scored 99.5% and that was too good to be true: 140 of the 153 rule IDs map to a single label, so it was memorising the label. I rebuilt it on 21 telemetry features only. The leak-free model scores 95.2% (ROC-AUC 0.993) and holds at about 96% on later days it never saw.</li>
+          <li>Trained in Python, exported as plain coefficients and scored in Java inside the console. It matches scikit-learn on 3,000 alerts.</li>
+          <li>The README states the limits openly: a proxy label, lab data only, and a log-source shortcut.</li>
         </ul>
         <ul class="fr">
-          <li>Console SOC sur un SIEM Wazuh en production, avec un score de sévérité explicable de 0 à 100 pour chaque alerte.</li>
-          <li>Corrélation à base de règles qui regroupe les alertes en incidents multi-étapes (reconnaissance → C2 → exfiltration).</li>
-          <li>Enrichissement par renseignement sur les menaces (AbuseIPDB) et escalade automatique vers TheHive via son API REST.</li>
-          <li>Modèle de régression logistique estimant la probabilité de faux positif d'une alerte, entraîné sur un jeu de données de laboratoire public. Les premiers résultats étaient gonflés par une fuite de données ; je l'ai trouvée et corrigée, et les chiffres ci-dessus sont ceux sans fuite.</li>
-          <li>Validé sur un laboratoire virtualisé avec des attaques simulées (scan réseau, balise C2, exfiltration par tunnel DNS) alignées sur MITRE ATT&amp;CK.</li>
+          <li>Console de triage d'alertes construite sur le SIEM Wazuh : un score de sévérité de 0 à 100 à partir de six facteurs pondérés, et des règles de corrélation qui regroupent les alertes liées en incidents alignés sur MITRE ATT&amp;CK. L'escalade vers TheHive reste une décision manuelle de l'analyste.</li>
+          <li>Un filtre ML qui estime la probabilité qu'une alerte soit un faux positif. C'est une régression logistique entraînée sur le jeu de données public Windows-APT 2025 (102 011 alertes de laboratoire), et elle ne ferme ni ne masque jamais une alerte seule.</li>
+          <li>Mon premier modèle atteignait 99,5 %, trop beau pour être vrai : 140 des 153 identifiants de règles correspondent à une seule étiquette, donc il mémorisait l'étiquette. Je l'ai refait avec 21 variables de télémétrie seulement. Le modèle sans fuite atteint 95,2 % (ROC-AUC 0,993) et tient autour de 96 % sur des jours ultérieurs jamais vus.</li>
+          <li>Entraîné en Python, exporté sous forme de coefficients et évalué en Java dans la console. Il reproduit scikit-learn sur 3 000 alertes.</li>
+          <li>Le README expose clairement les limites : étiquette approximative, données de laboratoire uniquement et raccourci lié à la source des journaux.</li>
         </ul>
-        <div class="tags"><span class="tag">Wazuh</span><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Java / JavaFX</span><span class="tag">TheHive</span><span class="tag">AbuseIPDB</span><span class="tag">MITRE ATT&amp;CK</span></div>
-        <div class="links"><a href="https://github.com/Amine1889/soc-sentinel">GitHub →</a></div>
-        <p class="note" style="margin:12px 0 0"><span class="en">The version built at the bank stays private; the public repository is my own version.</span><span class="fr">La version réalisée à la banque reste privée ; le dépôt public est ma propre version.</span></p>
+        <figure class="shots one"><a href="images/sentinel-confusion.png"><img src="images/sentinel-confusion.png" alt="Confusion matrix of the leak-free false-positive model" loading="lazy"></a><figcaption><span class="en">Confusion matrix of the leak-free model</span><span class="fr">Matrice de confusion du modèle sans fuite</span></figcaption></figure>
+        <div class="tags"><span class="tag">Wazuh</span><span class="tag">Java 21</span><span class="tag">JavaFX</span><span class="tag">SQLite</span><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">TheHive</span><span class="tag">MITRE ATT&amp;CK</span></div>
+        <div class="links"><a href="https://github.com/Amine1889/soc-sentinel-fp-model">GitHub →</a></div>
+        <p class="note" style="margin:12px 0 0"><span class="en">The public repository holds the ML part. The console built at the bank stays private.</span><span class="fr">Le dépôt public contient la partie ML. La console réalisée à la banque reste privée.</span></p>
+      </article>
+
+      <article class="card big">
+        <h3>IntelHawks</h3>
+        <p class="meta"><span class="en">Team project (6 people) · ESPRIT · 2025–2026</span><span class="fr">Projet d'équipe (6 personnes) · ESPRIT · 2025–2026</span></p>
+        <ul class="en">
+          <li>A banking threat-intelligence platform between the Wazuh SIEM and the analyst: alerts are enriched with threat intel and asset context, scored, explained in plain language and, above a threshold, pushed to a SOAR webhook.</li>
+          <li>Enrichment from MISP, IOC feeds, CVE/EPSS and MITRE ATT&amp;CK. Scoring with XGBoost and SHAP, a random forest, and DBSCAN clustering of incidents into campaigns.</li>
+          <li>LLM-written triage notes, a Shuffle SOAR webhook and a live React dashboard. It is built around a fictional banking deployment in the MENA region.</li>
+          <li><b>My part:</b> configuring the lab servers and contributing to the development of the platform.</li>
+        </ul>
+        <ul class="fr">
+          <li>Une plateforme de renseignement sur les menaces pour le secteur bancaire, entre le SIEM Wazuh et l'analyste : les alertes sont enrichies avec du renseignement et le contexte des actifs, notées, expliquées en langage clair et, au-dessus d'un seuil, envoyées à un webhook SOAR.</li>
+          <li>Enrichissement via MISP, flux d'IOC, CVE/EPSS et MITRE ATT&amp;CK. Notation avec XGBoost et SHAP, une forêt aléatoire, et regroupement DBSCAN des incidents en campagnes.</li>
+          <li>Notes de triage rédigées par un LLM, webhook SOAR Shuffle et tableau de bord React en direct. Il s'appuie sur un déploiement bancaire fictif dans la région MENA.</li>
+          <li><b>Ma part :</b> la configuration des serveurs du laboratoire et la contribution au développement de la plateforme.</li>
+        </ul>
+        <div class="shots">
+          <figure><a href="images/intelhawks-cti.jpg"><img src="images/intelhawks-cti.jpg" alt="IntelHawks CTI Intelligence Center dashboard" loading="lazy"></a><figcaption><span class="en">CTI Intelligence Center</span><span class="fr">Centre de renseignement CTI</span></figcaption></figure>
+          <figure><a href="images/intelhawks-incidents.jpg"><img src="images/intelhawks-incidents.jpg" alt="IntelHawks incidents list with scores and MITRE tags" loading="lazy"></a><figcaption><span class="en">Scored, MITRE-tagged incidents</span><span class="fr">Incidents notés et étiquetés MITRE</span></figcaption></figure>
+        </div>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">Docker</span><span class="tag">XGBoost + SHAP</span><span class="tag">MISP</span><span class="tag">Wazuh</span></div>
+        <div class="links"><a href="https://github.com/Amine1889/intelhawks-banking-cti">GitHub →</a></div>
+        <p class="note" style="margin:12px 0 0"><span class="en">Originally published in my teammate Yahya's repository, re-shared on mine with the team's agreement.</span><span class="fr">Publié à l'origine dans le dépôt de mon coéquipier Yahya, repartagé sur le mien avec l'accord de l'équipe.</span></p>
+      </article>
+
+      <article class="card">
+        <h3>DevSecOps pipeline</h3>
+        <p class="meta"><span class="en">Team project with Yahya Bichiou · OWASP Juice Shop · 2026</span><span class="fr">Projet d'équipe avec Yahya Bichiou · OWASP Juice Shop · 2026</span></p>
+        <ul class="en">
+          <li>One GitHub Actions pipeline with ordered stages and quality gates. My part is build and runtime security.</li>
+          <li><b>IaC and Dockerfile scanning</b> with Hadolint and Checkov; base images pinned by digest and a healthcheck added.</li>
+          <li><b>SCA and SBOM:</b> Trivy and npm audit compared side by side, a CycloneDX SBOM with Syft, and critical crypto-js CVEs fixed.</li>
+          <li><b>Image security:</b> Trivy image scan, push to GHCR, then Cosign signing by digest and verification.</li>
+          <li><b>DAST and SAST:</b> an OWASP ZAP baseline scan and SonarQube Cloud with a pull-request quality gate.</li>
+          <li><b>Deployment:</b> the signed image goes to an ephemeral kind staging cluster, and is blocked if the signature doesn't verify.</li>
+        </ul>
+        <ul class="fr">
+          <li>Un pipeline GitHub Actions avec des étapes ordonnées et des portes de qualité. Ma partie est la sécurité du build et de l'exécution.</li>
+          <li><b>Analyse IaC et Dockerfile</b> avec Hadolint et Checkov ; images de base figées par empreinte et healthcheck ajouté.</li>
+          <li><b>SCA et SBOM :</b> Trivy et npm audit comparés, un SBOM CycloneDX avec Syft, et correction de CVE critiques de crypto-js.</li>
+          <li><b>Sécurité de l'image :</b> analyse Trivy, publication sur GHCR, puis signature Cosign par empreinte et vérification.</li>
+          <li><b>DAST et SAST :</b> un scan OWASP ZAP baseline et SonarQube Cloud avec une porte de qualité sur les pull requests.</li>
+          <li><b>Déploiement :</b> l'image signée est déployée sur un cluster kind éphémère de staging, et bloquée si la signature ne se vérifie pas.</li>
+        </ul>
+        <div class="shots">
+          <figure class="wide"><a href="images/devsecops-pipeline.jpg"><img src="images/devsecops-pipeline.jpg" alt="Full GitHub Actions pipeline graph" loading="lazy"></a><figcaption><span class="en">The full pipeline, from secrets scan to staging deploy</span><span class="fr">Le pipeline complet, du scan de secrets au déploiement staging</span></figcaption></figure>
+          <figure><a href="images/devsecops-cosign.jpg"><img src="images/devsecops-cosign.jpg" alt="Cosign signature verification passing in CI" loading="lazy"></a><figcaption><span class="en">Cosign signature verified in CI</span><span class="fr">Signature Cosign vérifiée en CI</span></figcaption></figure>
+        </div>
+        <div class="tags"><span class="tag">GitHub Actions</span><span class="tag">Trivy</span><span class="tag">Cosign</span><span class="tag">Syft</span><span class="tag">Checkov</span><span class="tag">ZAP</span><span class="tag">SonarQube</span><span class="tag">kind</span></div>
+        <div class="links"><a href="https://github.com/bichiouyahya/devsecops-project">GitHub →</a></div>
+        <p class="note" style="margin:10px 0 0"><span class="en">Yahya owns the repository and the code-security side.</span><span class="fr">Yahya est propriétaire du dépôt et de la partie sécurité du code.</span></p>
       </article>
 
       <div class="row2">
         <article class="card">
-          <h3>IntelHawks</h3>
-          <p class="meta"><span class="en">Team project · ESPRIT · 2026</span><span class="fr">Projet d'équipe · ESPRIT · 2026</span></p>
-          <ul class="en">
-            <li>A multi-zone SOC lab (WAN, DMZ, LAN, SOC, honeynet) on virtualised infrastructure, with detection rules mapped to MITRE ATT&amp;CK.</li>
-            <li>IDS/IPS and network analysis with Suricata and Zeek; Cowrie and OpenCanary honeypots to study attacker behaviour.</li>
-            <li>My part: configuring the servers and helping develop the application.</li>
-          </ul>
-          <ul class="fr">
-            <li>Un laboratoire SOC multi-zones (WAN, DMZ, LAN, SOC, honeynet) sur infrastructure virtualisée, avec des règles de détection alignées sur MITRE ATT&amp;CK.</li>
-            <li>IDS/IPS et analyse réseau avec Suricata et Zeek ; honeypots Cowrie et OpenCanary pour étudier le comportement des attaquants.</li>
-            <li>Ma part : la configuration des serveurs et l'aide au développement de l'application.</li>
-          </ul>
-          <div class="tags"><span class="tag">Wazuh</span><span class="tag">Suricata</span><span class="tag">Zeek</span><span class="tag">MISP</span><span class="tag">TheHive</span><span class="tag">Grafana</span><span class="tag">Zabbix</span></div>
-          <div class="links"><a href="https://github.com/bichiouyahya/wazuh-banking-cti">GitHub →</a></div>
-          <p class="note" style="margin:10px 0 0"><span class="en">Group project, hosted in my teammate Yahya's repository.</span><span class="fr">Projet de groupe, hébergé dans le dépôt de mon coéquipier Yahya.</span></p>
+          <h3>devops_project</h3>
+          <p class="meta"><span class="en">CI/CD with Jenkins, Docker and Kubernetes</span><span class="fr">CI/CD avec Jenkins, Docker et Kubernetes</span></p>
+          <ul class="en"><li>A Spring Boot REST API shipped through a full pipeline: Maven build and tests, SonarQube, Docker image, Docker Hub, then Kubernetes with two replicas.</li><li>Secrets stay out of the repo (Jenkins credentials, Kubernetes Secrets) and the container runs as non-root.</li></ul>
+          <ul class="fr"><li>Une API REST Spring Boot livrée par un pipeline complet : build et tests Maven, SonarQube, image Docker, Docker Hub, puis Kubernetes avec deux réplicas.</li><li>Les secrets restent hors du dépôt (identifiants Jenkins, Secrets Kubernetes) et le conteneur s'exécute sans droits root.</li></ul>
+          <div class="tags"><span class="tag">Java 17</span><span class="tag">Spring Boot</span><span class="tag">Jenkins</span><span class="tag">SonarQube</span><span class="tag">Docker</span><span class="tag">Kubernetes</span></div>
+          <div class="links"><a href="https://github.com/Amine1889/devops_project">GitHub →</a></div>
         </article>
-
         <article class="card">
-          <h3>DevSecOps pipeline</h3>
-          <p class="meta"><span class="en">Team project · OWASP Juice Shop · 2026</span><span class="fr">Projet d'équipe · OWASP Juice Shop · 2026</span></p>
-          <ul class="en">
-            <li>Secured a CI/CD pipeline on GitHub Actions. I own the build and runtime security side; my teammate owns code security.</li>
-            <li>Infrastructure and Dockerfile scanning (Hadolint, Checkov), dependency scanning (Trivy, npm audit) and an SBOM with Syft.</li>
-            <li>Image build, scan and push to GHCR, signed with Cosign; the signature is verified before deploying to a staging cluster, then tested with an OWASP ZAP scan.</li>
-            <li>Quality gates, SonarQube Cloud analysis and email notifications.</li>
-          </ul>
-          <ul class="fr">
-            <li>Sécurisation d'un pipeline CI/CD sur GitHub Actions. Je m'occupe de la sécurité du build et de l'exécution ; mon coéquipier de la sécurité du code.</li>
-            <li>Analyse de l'infrastructure et des Dockerfile (Hadolint, Checkov), des dépendances (Trivy, npm audit) et SBOM avec Syft.</li>
-            <li>Build, analyse et publication de l'image sur GHCR, signée avec Cosign ; la signature est vérifiée avant le déploiement sur un cluster de staging, puis testé avec OWASP ZAP.</li>
-            <li>Portes de qualité, analyse SonarQube Cloud et notifications par e-mail.</li>
-          </ul>
-          <div class="tags"><span class="tag">GitHub Actions</span><span class="tag">Trivy</span><span class="tag">Cosign</span><span class="tag">Syft</span><span class="tag">ZAP</span><span class="tag">Docker</span></div>
-          <div class="links"><a href="https://github.com/bichiouyahya/devsecops-project">GitHub →</a></div>
-          <p class="note" style="margin:10px 0 0"><span class="en">Built with Yahya Bichiou, who owns the repository.</span><span class="fr">Réalisé avec Yahya Bichiou, propriétaire du dépôt.</span></p>
+          <h3><span class="en">Also</span><span class="fr">Aussi</span></h3>
+          <ul class="en" style="margin-bottom:0"><li><b>UniApproval</b>: a Java/JavaFX desktop application.</li><li><b>ParkSys</b>: a Linux application written in C with GTK.</li><li><b>HackTheBox</b>: CTF practice, including JWT exploitation and OSINT challenges.</li></ul>
+          <ul class="fr" style="margin-bottom:0"><li><b>UniApproval</b> : une application de bureau en Java/JavaFX.</li><li><b>ParkSys</b> : une application Linux en C avec GTK.</li><li><b>HackTheBox</b> : pratique de CTF, dont l'exploitation de JWT et des défis OSINT.</li></ul>
         </article>
       </div>
-
-      <article class="card">
-        <h3><span class="en">Also</span><span class="fr">Aussi</span></h3>
-        <ul class="en" style="margin-bottom:0">
-          <li><b>UniApproval</b>: a Java/JavaFX desktop application.</li>
-          <li><b>ParkSys</b>: a Linux application written in C with GTK.</li>
-          <li><b>HackTheBox</b>: CTF practice, including JWT exploitation and OSINT challenges.</li>
-        </ul>
-        <ul class="fr" style="margin-bottom:0">
-          <li><b>UniApproval</b> : une application de bureau en Java/JavaFX.</li>
-          <li><b>ParkSys</b> : une application Linux en C avec GTK.</li>
-          <li><b>HackTheBox</b> : pratique de CTF, dont l'exploitation de JWT et des défis OSINT.</li>
-        </ul>
-      </article>
     </div>
   </div>
 </section>
@@ -243,7 +264,7 @@ h2.t{font-size:28px;margin:0 0 22px;letter-spacing:-.01em}
   <div class="wrap">
     <p class="eyebrow mono">03 / demo</p>
     <h2 class="t"><span class="en">Why a score should explain itself</span><span class="fr">Pourquoi un score doit s'expliquer</span></h2>
-    <p style="max-width:680px;margin:-8px 0 20px" class="en">Click an alert. The score is just a weighted sum of visible factors, so an analyst can see why it ranks where it does. This is the idea behind SOC Sentinel's scoring, simplified.</p>
+    <p style="max-width:680px;margin:-8px 0 20px" class="en">Click an alert. The score is just a weighted sum of visible factors, so an analyst can see why it ranks where it does. This is the idea behind SOC Sentinel's severity score, simplified.</p>
     <p style="max-width:680px;margin:-8px 0 20px" class="fr">Cliquez sur une alerte. Le score est une simple somme pondérée de facteurs visibles, de sorte qu'un analyste voit pourquoi elle est classée ainsi. C'est l'idée du scoring de SOC Sentinel, simplifiée.</p>
     <div class="demo">
       <ul class="alerts" id="alerts"></ul>
