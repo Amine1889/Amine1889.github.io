@@ -364,41 +364,89 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
 <footer><div class="wrap mono">© 2026 Amine BETTAIEB</div></footer>
 
 <style>
-#runner{position:fixed;right:12px;top:84px;width:58px;height:78px;z-index:9;pointer-events:none;transition:top .25s linear;opacity:.95}
-#runner svg{width:100%;height:100%;overflow:visible;transition:transform .2s}
+#runner{position:fixed;right:10px;top:84px;width:84px;height:110px;z-index:9;pointer-events:none;transition:top .25s linear}
+#runner svg{width:100%;height:100%;overflow:visible;transition:transform .2s;filter:drop-shadow(0 0 1.2px rgba(255,255,255,.7))}
 #runner.up svg{transform:scaleX(-1)}
-#runner .ln{fill:none;stroke:var(--text);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-#runner .hd{fill:var(--bg);stroke:var(--text);stroke-width:3.2}
-#runner .scr{fill:var(--bg);stroke:var(--acc);stroke-width:2}
-#runner .tx{fill:var(--acc);font:700 7px "JetBrains Mono",monospace}
+#runner .o{stroke:#0d1218;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
 #runner .lg,#runner .ar{transform-box:view-box}
-#runner .lg{transform-origin:28px 46px}
-#runner .ar{transform-origin:32px 24px}
+#runner .lg{transform-origin:50px 90px}
+#runner .ab{transform-origin:42px 56px}
 #runner.run .bob{animation:bob .36s ease-in-out infinite}
+#runner.run .hair{animation:hb .36s ease-in-out infinite .08s}
 #runner.run .la{animation:swA .36s ease-in-out infinite}
 #runner.run .lb{animation:swB .36s ease-in-out infinite}
 #runner.run .ab{animation:swA .36s ease-in-out infinite}
 #runner.run .dust{opacity:1}
 .dust{opacity:0;transition:opacity .2s}
-@keyframes bob{50%{transform:translateY(-3px)}}
-@keyframes swA{0%,100%{transform:rotate(-38deg)}50%{transform:rotate(38deg)}}
-@keyframes swB{0%,100%{transform:rotate(38deg)}50%{transform:rotate(-38deg)}}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes hb{50%{transform:translateY(-2.5px) rotate(-2deg)}}
+@keyframes swA{0%,100%{transform:rotate(-40deg)}50%{transform:rotate(40deg)}}
+@keyframes swB{0%,100%{transform:rotate(40deg)}50%{transform:rotate(-40deg)}}
 @media (max-width:700px){#runner{display:none}}
 </style>
 <div id="runner" aria-hidden="true">
-  <svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
     <g class="bob">
-      <g class="lg lb"><polyline class="ln" points="28,46 20,60 12,70"/></g>
-      <g class="lg la"><polyline class="ln" points="28,46 36,60 30,74"/></g>
-      <g class="ar ab"><polyline class="ln" points="32,24 24,32 18,38"/></g>
-      <line class="ln" x1="33" y1="19" x2="28" y2="46"/>
-      <circle class="hd" cx="35" cy="11" r="7"/>
-      <polyline class="ln" points="32,24 41,30 46,27"/>
-      <polygon class="scr" points="42,12 58,12 56,26 44,26"/>
-      <line class="ln" x1="43" y1="27" x2="57" y2="27" style="stroke-width:2.4"/>
-      <text class="tx" x="46" y="22">&gt;_</text>
+      <!-- back leg -->
+      <g class="lg lb">
+        <polyline class="o" points="50,90 46,106 40,118" fill="none" stroke-width="15"/>
+        <polyline points="50,90 46,106 40,118" fill="none" stroke="#2f5d9e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="o" d="M30 118 Q40 112 47 119 L47 125 L29 125 Q27 121 30 118Z" fill="#f3f5f7"/>
+        <rect x="29" y="123" width="18" height="3" rx="1.5" fill="#3ddc97"/>
+      </g>
+      <!-- back arm -->
+      <g class="ar ab">
+        <polyline class="o" points="42,56 36,70 32,82" fill="none" stroke-width="12"/>
+        <polyline points="42,56 36,70 32,82" fill="none" stroke="#3a4a63" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle class="o" cx="32" cy="84" r="4.6" fill="#c98d65"/>
+      </g>
+      <!-- front leg -->
+      <g class="lg la">
+        <polyline class="o" points="50,90 56,106 62,118" fill="none" stroke-width="15"/>
+        <polyline points="50,90 56,106 62,118" fill="none" stroke="#3b6db5" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="o" d="M54 118 Q66 112 72 119 L72 125 L53 125 Q51 121 54 118Z" fill="#f3f5f7"/>
+        <rect x="53" y="123" width="19" height="3" rx="1.5" fill="#3ddc97"/>
+      </g>
+      <!-- hood + torso -->
+      <path class="o" d="M37 52 Q50 40 63 52 Q50 57 37 52Z" fill="#26324a"/>
+      <path class="o" d="M36 52 Q33 72 38 93 L64 93 Q69 72 64 52 Q50 46 36 52Z" fill="#3a4a63"/>
+      <path d="M43 82 Q50 86 57 82" fill="none" stroke="#0d1218" stroke-width="2" stroke-linecap="round"/>
+      <line x1="47" y1="57" x2="46" y2="68" stroke="#e6edf3" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="54" y1="57" x2="55" y2="68" stroke="#e6edf3" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- head -->
+      <g>
+        <circle class="o" cx="33" cy="33" r="4" fill="#c98d65"/>
+        <ellipse class="o" cx="52" cy="31" rx="19" ry="20" fill="#c98d65"/>
+        <g class="hair">
+          <g fill="#1c130e" stroke="#0d1218" stroke-width="1.8" stroke-linejoin="round">
+            <circle cx="36" cy="22" r="5.5"/><circle cx="39" cy="15" r="6"/><circle cx="46" cy="11" r="6.2"/><circle cx="54" cy="9.5" r="6.2"/><circle cx="62" cy="11" r="6.2"/><circle cx="68" cy="16" r="5.8"/><circle cx="70" cy="23" r="4.6"/>
+            <circle cx="44" cy="17" r="5.2"/><circle cx="52" cy="15" r="5.4"/><circle cx="60" cy="16.5" r="5.2"/><circle cx="66" cy="21" r="4.4"/><circle cx="38" cy="22.5" r="4.2"/>
+          </g>
+          <path d="M36 21 Q44 25 52 21 Q60 25 68 21 L68 15 Q52 5 36 15Z" fill="#1c130e"/>
+          <path d="M34 25 Q33 33 36 37 Q38 31 38 25Z" fill="#1c130e" stroke="#0d1218" stroke-width="1.4" stroke-linejoin="round"/>
+        </g>
+        <!-- glasses -->
+        <circle cx="44" cy="32" r="6.5" fill="rgba(255,255,255,.35)" stroke="#0d1218" stroke-width="2"/>
+        <circle cx="61" cy="32" r="6.5" fill="rgba(255,255,255,.35)" stroke="#0d1218" stroke-width="2"/>
+        <line x1="50.5" y1="32" x2="54.5" y2="32" stroke="#0d1218" stroke-width="2"/>
+        <line x1="37.5" y1="31" x2="34" y2="30" stroke="#0d1218" stroke-width="2"/>
+        <circle cx="45.5" cy="33" r="1.8" fill="#0d1218"/><circle cx="62.5" cy="33" r="1.8" fill="#0d1218"/>
+        <path d="M38 24 Q44 20.5 49.5 23.5 M56 23.5 Q62 20.5 68 24" fill="none" stroke="#1c130e" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M56 37 Q58 40 55 41" fill="none" stroke="#94653f" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- mouth, moustache, goatee -->
+        <path d="M48 45 Q54 48.5 60 45" fill="none" stroke="#0d1218" stroke-width="2" stroke-linecap="round"/>
+        <path d="M47 41.5 Q54 39 61 41.5 Q54 43 47 41.5Z" fill="#1c130e"/>
+        <path d="M50 47.5 Q54 56 58 47.5 Q54 49.5 50 47.5Z" fill="#1c130e" stroke="#0d1218" stroke-width="1.1" stroke-linejoin="round"/>
+      </g>
+      <!-- laptop and front arm -->
+      <polyline class="o" points="60,56 68,66 76,66" fill="none" stroke-width="12"/>
+      <polyline points="60,56 68,66 76,66" fill="none" stroke="#3a4a63" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon class="o" points="72,38 99,38 97,62 74,62" fill="#0d1218" stroke="#3ddc97"/>
+      <text x="77" y="55" font-family="monospace" font-weight="700" font-size="11" fill="#3ddc97">&gt;_</text>
+      <polygon class="o" points="70,63 100,63 98,68 72,68" fill="#8b98a8"/>
+      <circle class="o" cx="78" cy="67" r="4.6" fill="#c98d65"/>
     </g>
-    <g class="dust" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"><line x1="-2" y1="52" x2="8" y2="52"/><line x1="-6" y1="60" x2="4" y2="60"/><line x1="0" y1="68" x2="8" y2="68"/></g>
+    <g class="dust" stroke="#8b98a8" stroke-width="2" stroke-linecap="round"><line x1="-4" y1="100" x2="12" y2="100"/><line x1="-10" y1="110" x2="6" y2="110"/><line x1="-2" y1="120" x2="12" y2="120"/></g>
   </svg>
 </div>
 <script>
@@ -463,7 +511,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
   function place(){
     var h=document.documentElement.scrollHeight-innerHeight;
     var pr=h>0?Math.min(1,Math.max(0,scrollY/h)):0;
-    var lo=84,hi=Math.max(lo,innerHeight-96);
+    var lo=84,hi=Math.max(lo,innerHeight-126);
     r.style.top=(lo+pr*(hi-lo))+'px';
   }
   addEventListener('scroll',function(){
