@@ -49,6 +49,7 @@ header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--b
 </header>
 
 <style>
+.herogrid{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}.me{width:210px;height:210px;border-radius:50%;object-fit:cover;border:3px solid var(--acc);box-shadow:0 0 0 6px var(--panel),0 12px 40px rgba(0,0,0,.35)}@media(max-width:760px){.herogrid{grid-template-columns:1fr}.me{order:-1;width:140px;height:140px}}
 .hero{padding:84px 0 56px}
 .prompt{color:var(--muted);font-size:14px;margin:0 0 14px}
 .prompt .g{color:var(--acc)}
@@ -67,7 +68,7 @@ header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--b
 </style>
 <section class="hero" id="top">
   <div class="wrap">
-    <p class="prompt mono"><span class="g">$</span> whoami<span class="cur"></span></p>
+    <div class="herogrid"><div><p class="prompt mono"><span class="g">$</span> whoami<span class="cur"></span></p>
     <h1>Amine BETTAIEB</h1>
     <p class="role"><span class="en">Cybersecurity engineering student · <b>SOC &amp; detection</b></span><span class="fr">Élève-ingénieur en cybersécurité · <b>SOC &amp; détection</b></span></p>
     <p class="lead"><span class="en">I build tools that help analysts see the attack instead of the noise, and I like detection that can explain itself.</span><span class="fr">Je construis des outils qui aident les analystes à voir l'attaque plutôt que le bruit, et j'aime les détections capables de s'expliquer.</span></p>
@@ -78,7 +79,7 @@ header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--b
     </div>
     <div class="chips">
       <span class="chip">Wazuh</span><span class="chip">MITRE ATT&amp;CK</span><span class="chip">TheHive</span><span class="chip">Suricata</span><span class="chip">Python</span><span class="chip">DevSecOps</span>
-    </div>
+    </div></div><img class="me" src="images/amine.jpg" alt="Amine Bettaieb" width="210" height="210"></div>
   </div>
 </section>
 
